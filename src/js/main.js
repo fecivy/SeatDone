@@ -264,7 +264,8 @@ RuleSetUI.loadPrevious = function () {
             var rule_ui = RuleSetUI.add();
             rule.targets.forEach((target) => {
                 var new_target_container = document.createElement("li");
-                var new_target_i = document.createElement("input");
+                var new_target_i = document.createElement("select");
+                console.log(Roster);
                 Roster.forEach((student) => {
                     var option = document.createElement("option");
                     option.textContent = student.name;
@@ -344,6 +345,7 @@ db_request.onerror = (error) => {
 };
 
 db_request.onsuccess = (event) => {
+        var roster_promise;
         cacheDB = db_request.result;
         if (cacheDB.objectStoreNames.contains('cache')) {
             const db_transaction = cacheDB.transaction([ "cache" ], "readonly");
@@ -400,7 +402,6 @@ db_request.onsuccess = (event) => {
                 RuleSet = ruleset;
                 RuleSetUI.enable_01_exclusive.checked = RuleSet.enable_01_exclusive;
                 RuleSetUI.enable_01_uniform_distribution.checked = RuleSet.enable_01_uniform_distribution;
-                RuleSetUI.loadPrevious();
             };
 
         }
@@ -518,6 +519,7 @@ Loader.loadRoster = async function(buffer) {
                 })
             }
         });
+        RuleSetUI.loadPrevious();
 
         Count.total = Roster.length;
         Count.count_1 = 0;
