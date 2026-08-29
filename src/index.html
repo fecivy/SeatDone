@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>SeatDone</title>
+        <link href="css/style.css" rel="stylesheet">
+        <link href="./js/lib/excel-viewer/excel/xspreadsheet.css" rel="stylesheet">
+        <script src="./js/lib/exceljs.min.js"></script>
+        <script src="./js/lib/excel-viewer/excel/xspreadsheet.js"></script>
+        <script src="./js/lib/excel-viewer/excel/xlsx.full.min.js"></script>
+        <script src="./js/lib/excel-viewer/excel-viewer.js"></script>
+    </head>
+
+    <body>
+        <div class="section1">
+            <div class="roster">
+                <span>导入名单：</span>
+                <input type="file" id="file.roster" accept=".xlsx">
+                <span id="number"></span>
+                <ul id="ul.roster"></ul>
+            </div>
+
+            <div class="ruleset">
+                <p>限制规则</p>
+                <ul class="ruleset-ul" id="ruleset-ul">
+                    <li>
+                        <span>男女分隔</span>
+                        <input type="checkbox" class="ruleset-checkbox" id="enable_01_exclusive">
+                    </li>
+                    <li>
+                        <span>(尝试)均匀男女分布</span>
+                        <input type="checkbox" class="ruleset-checkbox" id="enable_01_uniform_distribution">
+                    </li>
+                    <li id="ruleset-addrule">
+                        <span>添加限制规则</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="seat">
+            <span>导入座位样表：</span>
+            <input type="file" id="file.template" accept=".xlsx" class="file-selector">
+            <button type="button" id="button.save">保存</button>
+            <button type="button" id="button.allocate">抽取</button>
+        </div>
+
+        <div id="seats-preview"></div>
+
+        <div id="ruleset.continer"></div>
+        <script src="./js/main.js"></script>
+    </body>
+
+</html>

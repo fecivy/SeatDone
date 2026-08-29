@@ -16,6 +16,7 @@
                     superhtml
                     vscode-css-languageserver
                     typescript-language-server
+                    nodejs
                 ];
 
                 shellHook = ''
