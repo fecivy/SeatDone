@@ -310,8 +310,7 @@ document.getElementById("button.allocate").addEventListener("click", () => {
         allocate();
 });
 
-document.getElementById("button.save").addEventListener("click", async ()=> {
-    if ("showSaveFilePicker" in window)   {
+document.getElementById("button.save").addEventListener("click", async () => {
         const handle = await showSaveFilePicker({
             suggestedName: "座位表.xlsx",
             types: [
@@ -324,16 +323,14 @@ document.getElementById("button.save").addEventListener("click", async ()=> {
             ]
         });
         const writable = await handle.createWritable();
+        console.log("save by FileAPI");
         Exporter.export(writable);
-    } else {
-        Exporter.exportBlob();
-    }
 })
 
 db_request.onupgradeneeded = (event) => {
         cacheDB = event.target.result;
 
-        cacheDB.onerror = (event) => {
+        cacheDB.onerror = () => {
             console.warn("Error loading database.");
         };
 
