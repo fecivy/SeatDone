@@ -310,9 +310,19 @@ document.getElementById("button.allocate").addEventListener("click", () => {
         allocate();
 });
 
+function getSuggestedFileName() {
+    const date = new Date();
+    const year = date.getFullYear().toString();
+    const month = date.getMonth().toString();
+    const day = date.getDate().toString();
+
+    return "座位表_" + year + "-" + month + "-" + day + ".xlsx";
+}
+
 document.getElementById("button.save").addEventListener("click", async () => {
+    if ("showSaveFilePicker" in window) {
         const handle = await showSaveFilePicker({
-            suggestedName: "座位表.xlsx",
+            suggestedName: getSuggestedFileName(),
             types: [
                 {
                     description: "Excel表格",
@@ -323,8 +333,10 @@ document.getElementById("button.save").addEventListener("click", async () => {
             ]
         });
         const writable = await handle.createWritable();
-        console.log("save by FileAPI");
         Exporter.export(writable);
+    } else {
+        Exporter.exportBlob();
+    }
 })
 
 db_request.onupgradeneeded = (event) => {
@@ -345,8 +357,7 @@ db_request.onerror = (error) => {
         console.warn(error.target);
 };
 
-db_request.onsuccess = (event) => {
-        var roster_promise;
+db_request.onsuccess = () => {
         cacheDB = db_request.result;
         if (cacheDB.objectStoreNames.contains('cache')) {
             const db_transaction = cacheDB.transaction([ "cache" ], "readonly");
@@ -744,17 +755,17 @@ Exporter.export = async function(writable) {
         writable.close();
 };
 
-Exporter.exportBlob = async function() {
+Exporter.exportBlob = function() {
         const buffer = Previewer.buffer;
         const blob = new Blob([buffer], {type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
-        a.herf = url;
-        a.download = "test.xlsx";
+        a.href = url;
+        a.download = getSuggestedFileName();
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-    // wtf
+        setTimeout(() => URL.revokeObjectURL(url), 500);
 }
 
 
