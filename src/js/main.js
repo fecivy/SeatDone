@@ -754,6 +754,7 @@ Exporter.exportBlob = async function() {
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
+    // wtf
 }
 
 
