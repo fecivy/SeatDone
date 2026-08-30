@@ -313,7 +313,7 @@ document.getElementById("button.allocate").addEventListener("click", () => {
 function getSuggestedFileName() {
     const date = new Date();
     const year = date.getFullYear().toString();
-    const month = date.getMonth().toString();
+    const month = ( date.getMonth() + 1 ).toString();
     const day = date.getDate().toString();
 
     return "座位表_" + year + "-" + month + "-" + day + ".xlsx";
