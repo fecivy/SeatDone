@@ -1,5 +1,5 @@
 body {
-    background-color: #98ddd9;
+    background-color: #ffffff;
 }
 
 p {
@@ -7,9 +7,9 @@ p {
 }
 
 button {
-    background-color: #1a1b26;
+    background-color: #d9f99d;
     /* Tokyo Night 深色背景 */
-    color: #c0caf5;
+    color: #0c0c0b;
     margin: 5px 4px;
     margin-top: 2px;
     margin-bottom: 0px;
@@ -21,17 +21,36 @@ button {
 }
 
 input {
-    background-color: #1a1b26;
-    /* Tokyo Night 深色背景 */
-    color: #c0caf5;
+    background-color: #d9f99d;
+    text-align: center;
+    color: #0c0c0b;
     margin: 5px 0px;
     margin-top: 2px;
     margin-bottom: 0px;
     padding: 0 12px;
     border-radius: 15px;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    /* 极其细微的边框提升质感 */
     max-width: 20px;
+}
+
+select {
+    text-align: center;
+    background-color: #c9f1df;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.input-file {
+    display: none;
+}
+
+.file-label {
+    background-color: #c8b8f4ff;
+    text-align: center;
+    padding: 2px 1px 2px 2px;
+    color: #ffffff;
+    margin-right: 3px;
+    border-radius: 10px;
 }
 
 ul {
@@ -43,13 +62,13 @@ ul {
 
 
 .section1 {
-    background-color: green;
     display: grid;
     grid-template-columns: 1fr 3fr;
 }
 
 .roster {
-    background-color: linen;
+    background-color: #f1ffca;
+    padding: 5px 2px 2px 5px;
 }
 
 #ul\.roster {
@@ -79,7 +98,7 @@ ul {
 
 
 .ruleset {
-    background-color: beige;
+    background-color: #fff1d5;
     display: block;
 }
 
@@ -87,7 +106,7 @@ ul {
   margin-bottom: 5px;
   border-radius: 15px;
   border: 1px solid rgb(255, 255, 255);
-  background-color: palegoldenrod;
+  background-color: #b4def1;
   max-height: 410px;
   overflow: auto;
 }
@@ -96,10 +115,26 @@ ul {
   margin-bottom: 5px;
   border-radius: 15px;
   border: 1px solid rgb(255, 255, 255);
-  background-color: darkorange;
+  background-color: #87a8ff;
   padding: 2px 7px 2px 7px;
   display: grid;
   grid-template-columns: 1fr 1fr 4fr 1fr;
+}
+
+.ruleset-ul li.ruleset-extra.ruleset-extra-range {
+    display: grid;
+    grid-template-columns: 1.5fr 4fr 1fr 1fr 1fr 0.7fr;
+}
+
+.ruleset-ul li.ruleset-extra.ruleset-extra-exclusive {
+    display: grid;
+    grid-template-columns: 1fr 4fr 1fr 0.5fr;
+}
+
+.ruleset-ul li#ruleset-addrule {
+    display: block;
+    text-align: center;
+    background-color: #36bba7;
 }
 
 #ruleset-addrule {
@@ -113,10 +148,12 @@ ul {
 .targets-ul {
     max-height: 50px;
     overflow: auto;
-    column-width: 60px;
-    column-gap: 5px;
-    background-color: gray;
-    padding: 0 0 0 0;
+    column-width: 110px;
+    column-gap: 3px;
+    background-color: #affdf2ff;
+    padding: 3px 3px 3px 3px;
+    margin-right: 5px;
+    border-radius: 8px;
 }
 
 .targets-ul li {
@@ -125,13 +162,25 @@ ul {
     border-radius: 15px;
     border: 1px solid rgb(255, 255, 255);
     color: white;
-    background-color: forestgreen;
-    writing-mode: horizontal-tb;
+    background-color: #7ccf35;
     white-space: nowrap;
 }
 
+.targets-ul li.ruleset-targets-add {
+    max-width: 30px;
+    background-color: #f8d969;
+}
+
+button.target-del-button {
+    padding: 0 0 0 0;
+    background: transparent;
+    margin-left: 6px;
+}
+
 .seat {
-    background-color: tan;
+    background-color: #ffdd99ff;
+    padding-top: 4px;
+    padding-bottom: 3px;
 }
 
 

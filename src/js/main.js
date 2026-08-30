@@ -240,6 +240,7 @@ RuleSetUI.add = function () {
             });
             var new_target_del = document.createElement("button");
             new_target_del.textContent = "X";
+            new_target_del.classList.add("target-del-button");
             new_target_del.onclick = (event) => {
                 event.target.parentElement.parentElement.removeChild(event.target.parentElement);
                 RuleSetUI.update();
@@ -260,26 +261,31 @@ RuleSetUI.add = function () {
 };
 
 RuleSetUI.loadPrevious = function () {
+
+    function init_target(rule_ui, target) {
+        var new_target_container = document.createElement("li");
+        var new_target_i = document.createElement("select");
+        Roster.forEach((student) => {
+            var option = document.createElement("option");
+            option.textContent = student.name;
+            new_target_i.appendChild(option);
+        });
+        new_target_i.value = target;
+        var new_target_del = document.createElement("button");
+        new_target_del.textContent = "X";
+        new_target_del.onclick = (event) => {
+            event.target.parentElement.parentElement.removeChild(event.target.parentElement);
+        };
+        new_target_del.classList.add("target-del-button");
+        new_target_container.appendChild(new_target_i);
+        new_target_container.appendChild(new_target_del);
+        rule_ui.children[1].insertBefore(new_target_container, rule_ui.children[1].lastChild);
+    }
+
     RuleSet.exclusives.forEach((rule) => {
             var rule_ui = RuleSetUI.add();
             rule.targets.forEach((target) => {
-                var new_target_container = document.createElement("li");
-                var new_target_i = document.createElement("select");
-                console.log(Roster);
-                Roster.forEach((student) => {
-                    var option = document.createElement("option");
-                    option.textContent = student.name;
-                    new_target_i.appendChild(option);
-                });
-                new_target_i.value = target;
-                var new_target_del = document.createElement("button");
-                new_target_del.textContent = "X";
-                new_target_del.onclick = (event) => {
-                event.target.parentElement.parentElement.removeChild(event.target.parentElement);
-                };
-                new_target_container.appendChild(new_target_i);
-                new_target_container.appendChild(new_target_del);
-                rule_ui.children[1].insertBefore(new_target_container, rule_ui.children[1].lastChild);
+                init_target(rule_ui, target);
             });
             RuleSetUI.toExclusive(rule_ui, rule.distance);
     });
@@ -288,9 +294,7 @@ RuleSetUI.loadPrevious = function () {
         var rule_ui = RuleSetUI.add();
         rule_ui.children[0].children[1].value = "坐标范围";
         rule.targets.forEach((target) => {
-            var target_ui = document.createElement("li");
-            target_ui.textContent = target;
-            rule_ui.children[1].appendChild(target_ui);
+            init_target(rule_ui, target);
         });
 
         RuleSetUI.toRange(rule_ui, rule.direction, rule.type, rule.range);
@@ -519,7 +523,6 @@ Loader.loadRoster = async function(buffer) {
                 })
             }
         });
-        RuleSetUI.loadPrevious();
 
         Count.total = Roster.length;
         Count.count_1 = 0;
@@ -540,6 +543,8 @@ Loader.loadRoster = async function(buffer) {
         Count.count_0 = Count.total - Count.count_1;
         Count.ui = document.getElementById("number");
         Count.ui.textContent = "人数: " + Count.total + " (男:" + Count.count_1 + " | " + "女:" + Count.count_0 + ")";
+
+        RuleSetUI.loadPrevious();
 }
 
 async function allocate() {

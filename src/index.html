@@ -17,7 +17,10 @@
         <div class="section1">
             <div class="roster">
                 <span>导入名单：</span>
-                <input type="file" id="file.roster" accept=".xlsx">
+                <input type="file" id="file.roster" accept=".xlsx" class="input-file">
+                <label for="file.roster" class="file-label">
+                    <span>选择文件</span>
+                </label>
                 <span id="number"></span>
                 <ul id="ul.roster"></ul>
             </div>
@@ -43,7 +46,10 @@
 
         <div class="seat">
             <span>导入座位样表：</span>
-            <input type="file" id="file.template" accept=".xlsx" class="file-selector">
+            <input type="file" id="file.template" accept=".xlsx" class="input-file">
+            <label for="file.template" class="file-label">
+                <span>选择文件</span>
+            </label>
             <button type="button" id="button.save">保存</button>
             <button type="button" id="button.allocate">抽取</button>
         </div>
